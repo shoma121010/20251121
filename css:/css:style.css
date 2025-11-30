@@ -1,0 +1,279 @@
+/* Google Fonts読み込み */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+:root {
+    --primary-color: #1a73e8; /* Google Blueのような信頼感のある青 */
+    --text-dark: #202124;
+    --text-gray: #5f6368;
+    --bg-light: #f8f9fa;
+    --white: #ffffff;
+    --max-width: 1200px;
+    --spacing-section: 120px; /* ゆったりとした余白 */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.8;
+    background-color: var(--white);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 共通レイアウト */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.3s ease;
+}
+
+a:hover {
+    opacity: 0.7;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px; /* 角を少し丸くしてモダンに */
+}
+
+/* ヘッダー */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid #eee;
+    height: 80px;
+    display: flex;
+    align-items: center;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: 0.05em;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+nav ul li a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+/* ヒーローセクション */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: var(--spacing-section);
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.7); /* 文字を見やすく暗くする */
+}
+
+.hero-content {
+    text-align: center;
+    color: var(--white);
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 3.5rem; /* 大きな文字 */
+    font-weight: 700;
+    margin-bottom: 24px;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 50px; /* 完全な円形ボタン */
+    font-weight: 500;
+    font-size: 16px;
+}
+
+/* セクション共通 */
+section {
+    margin-bottom: var(--spacing-section);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 60px;
+    text-align: center;
+    font-weight: 700;
+}
+
+/* グリッドレイアウト */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background: var(--bg-light);
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.card-content {
+    padding: 32px;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+}
+
+.card p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+}
+
+/* 2カラムレイアウト（テキスト＋画像） */
+.split-section {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.split-text {
+    flex: 1;
+}
+
+.split-image {
+    flex: 1;
+}
+
+.split-image img {
+    width: 100%;
+    border-radius: 24px;
+}
+
+/* 第2階層ページヘッダー */
+.page-header {
+    background-color: var(--bg-light);
+    padding: 180px 0 80px;
+    margin-bottom: 80px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+/* フッター */
+footer {
+    background-color: #f1f3f4;
+    padding: 80px 0 40px;
+    color: var(--text-dark);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.footer-logo {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.footer-links h4 {
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: var(--text-gray);
+    text-transform: uppercase;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li {
+    margin-bottom: 12px;
+}
+
+.copyright {
+    text-align: center;
+    color: var(--text-gray);
+    font-size: 14px;
+    border-top: 1px solid #ddd;
+    padding-top: 40px;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .split-section { flex-direction: column; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; } /* 簡易的に非表示（ハンバーガーメニュー等はJSが必要） */
+}
